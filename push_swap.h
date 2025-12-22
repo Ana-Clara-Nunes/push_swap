@@ -6,7 +6,7 @@
 /*   By: anunes-o <anunes-o@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/19 14:38:05 by anunes-o          #+#    #+#             */
-/*   Updated: 2025/12/22 13:46:29 by anunes-o         ###   ########.fr       */
+/*   Updated: 2025/12/22 15:31:04 by anunes-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,5 +73,8 @@ t_node	*find_smallest(t_node *a);
 t_node	*find_biggest(t_node *a);
 void	sort_five(t_stack *a, t_stack *b);
 void	sort_three(t_stack *a);
+
+// parsing
+void	parse_args(t_stack *a, t_stack *b, char **argv);
 
 #endif

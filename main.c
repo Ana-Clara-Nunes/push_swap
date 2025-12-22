@@ -38,7 +38,7 @@ int	*create_array_from_stack(t_stack *a)
 }
 
 //separates the args in strings, validates, pushs to the stack and free
-void	parse_args(t_stack *a, char **argv)
+void	parse_args(t_stack *a, t_stack *b, char **argv)
 {
 	int		i;
 	char	**args;
@@ -52,7 +52,7 @@ void	parse_args(t_stack *a, char **argv)
 		while (args[j])
 		{
 			if (!is_valid(args[j]))
-				error(0, a, NULL, args);
+				error(0, a, b, args);
 			push_bot(a, ft_atoi_safe(args[j]));
 			j++;
 		}
@@ -91,7 +91,7 @@ int	main(int argc, char **argv)
 		return (0);
 	a = init_stack();
 	b = init_stack();
-	parse_args(a, argv);
+	parse_args(a, b, argv);
 	if (a->size == 0)
 		error(0, a, b, NULL);
 	if (has_duplicate(a) == 1)

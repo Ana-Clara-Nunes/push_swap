@@ -6,7 +6,7 @@
 /*   By: anunes-o <anunes-o@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 15:09:02 by anunes-o          #+#    #+#             */
-/*   Updated: 2025/12/16 16:42:37 by anunes-o         ###   ########.fr       */
+/*   Updated: 2025/12/22 15:20:14 by anunes-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ t_stack	*init_stack(void)
 	return (stack);
 }
 
-// babe gonna build the nodes = number + next element pointer 
+// builds the nodes = number + next element pointer 
 t_node	*new_node(int value)
 {
 	t_node	*node;
@@ -39,6 +39,7 @@ t_node	*new_node(int value)
 	return (node);
 }
 
+// pushing the values from first 
 void	push_bot(t_stack *stack, int value)
 {
 	t_node	*node;

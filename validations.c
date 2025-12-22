@@ -6,7 +6,7 @@
 /*   By: anunes-o <anunes-o@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 15:07:47 by anunes-o          #+#    #+#             */
-/*   Updated: 2025/12/22 12:39:55 by anunes-o         ###   ########.fr       */
+/*   Updated: 2025/12/22 15:27:54 by anunes-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,11 +37,6 @@ void	error(int true, t_stack *a, t_stack *b, char **args)
 	int	i;
 
 	i = 0;
-	if (!true)
-	{
-		write(2, "Error\n", 6);
-		exit(1);
-	}
 	if (args)
 	{
 		while (args[i])
@@ -49,13 +44,18 @@ void	error(int true, t_stack *a, t_stack *b, char **args)
 			free(args[i]);
 			i++;
 		}
+		free(args);
 	}
 	if (a)
 		free_stack(a);
 	if (b)
 		free_stack(b);
-	if (true)
-		exit(0);
+	if (!true)
+	{
+		write(2, "Error\n", 6);
+		exit(1);
+	}
+	exit(0);
 }
 
 // checks for duplicates
