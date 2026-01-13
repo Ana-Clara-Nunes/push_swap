@@ -6,7 +6,7 @@
 /*   By: anunes-o <anunes-o@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/19 14:38:05 by anunes-o          #+#    #+#             */
-/*   Updated: 2025/12/22 15:31:04 by anunes-o         ###   ########.fr       */
+/*   Updated: 2026/01/13 16:22:12 by anunes-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,16 @@
 
 typedef struct s_node
 {
-	int				value; // number
+	int				value;
 	int				i;
-	struct s_node	*next; // points to next
+	struct s_node	*next;
 	struct s_node	*prev;
 }	t_node;
 
 typedef struct s_stack
 {
-	int		size; // number of elements 
-	t_node	*ft_top; // stack top
+	int		size;
+	t_node	*ft_top;
 	t_node	*bottom;
 }	t_stack;
 
@@ -69,10 +69,13 @@ void	indexer(t_node *a, int *copy, int size);
 int		get_max_bits(int size);
 int		has_bit_set(int num, int bit_pos);
 void	radix_sort(t_stack *a, t_stack *b);
+
+//sort3 and sort5
 t_node	*find_smallest(t_node *a);
 t_node	*find_biggest(t_node *a);
 void	sort_five(t_stack *a, t_stack *b);
 void	sort_three(t_stack *a);
+int		get_position(t_node *top, t_node *target);
 
 // parsing
 void	parse_args(t_stack *a, t_stack *b, char **argv);

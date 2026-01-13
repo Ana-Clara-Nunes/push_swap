@@ -6,7 +6,7 @@
 /*   By: anunes-o <anunes-o@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 12:12:25 by anunes-o          #+#    #+#             */
-/*   Updated: 2025/12/22 12:23:34 by anunes-o         ###   ########.fr       */
+/*   Updated: 2026/01/13 15:42:42 by anunes-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ void	parse_args(t_stack *a, t_stack *b, char **argv)
 	while (argv[i])
 	{
 		args = ft_split(argv[i], ' ');
+		if (!args[0])
+			error(0, a, b, args);
 		j = 0;
 		while (args[j])
 		{
@@ -58,10 +60,7 @@ void	parse_args(t_stack *a, t_stack *b, char **argv)
 		}
 		j = 0;
 		while (args[j])
-		{
-			free(args[j]);
-			j++;
-		}
+			free(args[j++]);
 		free(args);
 		i++;
 	}

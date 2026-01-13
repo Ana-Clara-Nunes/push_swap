@@ -6,7 +6,7 @@
 /*   By: anunes-o <anunes-o@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 15:07:47 by anunes-o          #+#    #+#             */
-/*   Updated: 2025/12/22 15:27:54 by anunes-o         ###   ########.fr       */
+/*   Updated: 2026/01/13 15:54:00 by anunes-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	is_valid(char *str)
 	int	i;
 
 	i = 0;
-	while (str[i] == '+' || str[i] == '-')
+	if (str[i] == '+' || str[i] == '-')
 		i++;
 	if (!str[i])
 		return (0);
@@ -82,15 +82,13 @@ int	has_duplicate(t_stack *stack)
 // atoi with INT_MAX and INT_MIN check
 int	ft_atoi_safe(char *str)
 {
-	int	i;
-	int	result;
-	int	sign;
-	int	old_result;
+	int		i;
+	long	result;
+	int		sign;
 
 	i = 0;
 	result = 0;
 	sign = 1;
-	old_result = result;
 	if (str[i] == '+' || str[i] == '-')
 	{
 		if (str[i] == '-')
@@ -100,7 +98,7 @@ int	ft_atoi_safe(char *str)
 	while (ft_isdigit(str[i]))
 	{
 		result = result * 10 + (str[i] - '0');
-		if (result < old_result || result > 2147483647)
+		if (result < -2147483648 || result > 2147483647)
 			error(0, NULL, NULL, NULL);
 		i++;
 	}

@@ -6,7 +6,7 @@
 /*   By: anunes-o <anunes-o@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 15:14:59 by anunes-o          #+#    #+#             */
-/*   Updated: 2025/12/19 16:46:25 by anunes-o         ###   ########.fr       */
+/*   Updated: 2026/01/13 16:12:59 by anunes-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,25 +32,47 @@ void	sort_three(t_stack *a)
 void	sort_five(t_stack *a, t_stack *b)
 {
 	t_node	*smaller;
-	int		rotations;
+	int		pos;
+	int		size;
 
 	while (a->size > 3)
 	{
 		smaller = find_smallest(a->ft_top);
-		rotations = a->size;
-		while (rotations-- > 0)
+		pos = get_position(a->ft_top, smaller);
+		size = a->size;
+		if (pos <= size / 2)
 		{
-			if (a->ft_top->value == smaller->value)
-			{
-				pb(a, b);
-				break ;
-			}
-			ra(a);
+			while (pos-- > 0)
+				ra(a);
 		}
+		else
+		{
+			while (pos++ < size)
+				rra(a);
+		}
+		pb(a, b);
 	}
 	sort_three(a);
 	while (b->size > 0)
 		pa(a, b);
+}
+
+// finds the nodes positions
+int	get_position(t_node *top, t_node *target)
+{
+	int		pos;
+	t_node	*current;
+
+	pos = 0;
+	current = top;
+	while (current)
+	{
+		if (current->value == target->value)
+			return (pos);
+		current = current->next;
+		pos++;
+	}
+	return (pos);
 }
 
 // its gonna walk thru the indexes and find the biggest value between them
